@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>아르떼 아리</title>
+<script src="data.js"></script>
+<style>
+/* 아르떼 아리 — 한 권의 패션 잡지.
+   세 가지로 그려 봤다: 뉴스스탠드에 세워진 광택지 잡지 / 접힌 신문 / 미술관 도록.
+   고른 것: 손에 들린 패션 잡지 — 첫 화면이 곧 표지(전면 화보), 그 아래는 종이 지면.
+   바탕: 표지는 카멜 화보, 속지는 살짝 따뜻한 잉크빛 아이보리 (#F7F2E8), 글씨는 먹색 #17120E. */
+:root{
+  --paper:#f7f2e8; --ink:#17120e; --muted:#6c6157; --line:rgba(23,18,14,.16);
+  --accent:#7b2433; --camel:#b98d5e;
+  --display:"Bodoni Moda","Hahmlet",serif;
+  --serif:"Hahmlet","Pretendard",serif;
+  --sans:"Pretendard",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --paper:#12100e; --ink:#f0e9dd; --muted:#a2988b; --line:rgba(240,233,221,.18);
+    --accent:#d07a8a; --camel:#c9a074; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased}
+
+/* ── 표지 ─────────────────────────────── */
+.cover{position:relative;min-height:100svh;display:flex;flex-direction:column;
+  justify-content:space-between;overflow:hidden;isolation:isolate;color:#fff5e6}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:50% 22%;z-index:-2}
+.cover::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(22,15,9,.55) 0%,rgba(22,15,9,0) 26%,
+    rgba(22,15,9,0) 55%,rgba(22,15,9,.78) 100%)}
+.cover-top{padding:calc(env(safe-area-inset-top) + 22px) 22px 0;text-align:center}
+.cover-top .kicker{font-family:var(--sans);font-size:12px;letter-spacing:.42em;
+  text-indent:.42em;opacity:.92;margin:0 0 6px}
+.masthead{font-family:"Hahmlet",serif;font-weight:700;font-size:clamp(46px,13.5vw,96px);
+  line-height:.92;letter-spacing:.01em;margin:0;text-transform:uppercase;
+  text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.masthead{font-family:"Hahmlet",serif;font-weight:600;
+  font-size:clamp(34px,10.5vw,66px);line-height:1;letter-spacing:.04em;
+  margin:0;text-transform:uppercase;white-space:nowrap;
+  text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.cover-bottom{padding:0 22px calc(env(safe-area-inset-bottom) + 26px)}
+.cover-issue{display:flex;justify-content:space-between;font-family:var(--sans);
+  font-size:12px;letter-spacing:.14em;padding-bottom:10px;border-bottom:1px solid rgba(255,245,230,.45);
+  margin-bottom:14px}
+.cover-line{font-family:var(--serif);font-weight:600;font-size:clamp(20px,5.6vw,28px);
+  line-height:1.28;margin:0 0 6px}
+.cover-sub{font-family:var(--sans);font-size:13.5px;line-height:1.5;margin:0;opacity:.9;max-width:34em}
+.scrollcue{margin-top:16px;font-size:12px;font-family:var(--sans);letter-spacing:.2em;
+  font-size:11.5px;opacity:.85;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){.scrollcue{animation:none}}
+
+/* ── 지면 공통 ────────────────────── */
+main{max-width:760px;margin:0 auto;padding:0 22px}
+section{padding:46px 0 8px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+  margin-bottom:18px}
+.sec-head h2{font-family:var(--serif);font-weight:700;font-size:26px;margin:0;letter-spacing:-.01em}
+.sec-head .date{font-family:var(--sans);font-size:12px;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
+.lede{font-family:var(--serif);font-size:18.5px;line-height:1.72;margin:0 0 22px;color:var(--ink)}
+.lede::first-letter{font-family:var(--display);font-size:52px;line-height:.86;float:left;
+  padding:6px 8px 0 0;font-weight:700}
+
+/* 트렌드 */
+.trend-grid{display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:start}
+.trend-grid img{width:96px;height:128px;object-fit:cover;border-radius:2px;
+  border:1px solid var(--line)}
+@media (max-width:420px){.trend-grid{grid-template-columns:78px 1fr;gap:14px}
+  .trend-grid img{width:78px;height:104px}}
+.swatches{list-style:none;display:flex;gap:18px;padding:0;margin:8px 0 20px;flex-wrap:wrap}
+.swatches li{display:flex;flex-direction:column;gap:7px;align-items:center;font-size:12px;color:var(--muted)}
+.swatches i{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:block}
+.items{list-style:none;margin:0 0 20px;padding:0;border-top:1px solid var(--line)}
+.items li{padding:12px 2px;border-bottom:1px solid var(--line);display:flex;
+  justify-content:space-between;gap:12px;font-size:15.5px}
+.items b{font-family:var(--serif);font-weight:700}
+.items span{color:var(--muted);font-size:13.5px;text-align:right}
+.tip{background:rgba(185,141,94,.12);border-left:3px solid var(--camel);padding:14px 16px;
+  font-size:14.5px;line-height:1.65;margin:0;border-radius:0 2px 2px 0}
+
+/* 화보 컷 */
+.cut-list{display:grid;gap:22px}
+.cut{margin:0}
+.cut img{display:block;width:100%;height:auto;border-radius:2px;border:1px solid var(--line)}
+.cut figcaption{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.6}
+
+/* 헤드라인 */
+.headline-list{display:grid;gap:0}
+.headline{padding:18px 0;border-top:1px solid var(--line)}
+.headline:first-child{border-top:0;padding-top:0}
+.headline .label{font-family:var(--sans);font-size:11.5px;letter-spacing:.18em;
+  color:var(--accent);font-weight:600}
+.headline h3{font-family:var(--serif);font-weight:700;font-size:21px;margin:6px 0 12px;line-height:1.35}
+.headline p{margin:10px 0 0;font-size:15px;line-height:1.68;color:var(--ink);opacity:.86}
+.hl-cuts{display:grid;gap:14px;margin:0 0 4px}
+.hl-cuts.two{grid-template-columns:1fr 1fr}
+.hl-cuts figure{margin:0}
+.hl-cuts img{display:block;width:100%;height:auto;border-radius:2px;border:1px solid var(--line)}
+.hl-cuts figcaption{font-size:12px;color:var(--muted);margin-top:7px;text-align:center;letter-spacing:.04em}
+/* 관련 상품 */
+.hl-links{margin:14px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.hl-links .shop-head{font-family:var(--sans);font-size:11px;letter-spacing:.18em;color:var(--muted);
+  padding:10px 0 2px}
+.hl-links li{border-bottom:1px solid var(--line)}
+.hl-links a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  padding:12px 0;min-height:44px;text-decoration:none;color:var(--ink)}
+.hl-links a:active{opacity:.6}
+.hl-links .nm{font-size:14.5px;line-height:1.45}
+.hl-links .nm small{display:block;font-size:12px;color:var(--muted);margin-top:3px;letter-spacing:.02em}
+.hl-links .pr{font-family:var(--sans);font-size:13px;white-space:nowrap;color:var(--accent);font-weight:600}
+
+/* 랭킹 */
+.ranking{list-style:none;margin:0;padding:0}
+.ranking li{display:grid;grid-template-columns:46px 1fr;gap:14px;padding:15px 0;
+  border-top:1px solid var(--line);align-items:baseline}
+.ranking li:first-child{border-top:0;padding-top:0}
+.ranking .num{font-family:var(--display);font-size:34px;line-height:1;font-weight:700;
+  color:var(--accent)}
+.ranking .name{font-family:var(--serif);font-weight:700;font-size:17px;margin:0 0 2px}
+.ranking .where{font-size:11.5px;letter-spacing:.08em;color:var(--muted);margin:0 0 5px}
+.ranking .note{font-size:14px;line-height:1.6;margin:0;opacity:.86}
+
+/* 꼬리말 */
+footer{padding:34px 22px calc(env(safe-area-inset-bottom) + 44px);text-align:center;
+  border-top:1px solid var(--line);margin-top:34px}
+footer .brand{font-family:var(--display);font-size:22px;letter-spacing:.22em;text-indent:.22em;
+  margin:0 0 8px}
+footer p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
+
+/* 넓은 화면 */
+@media (min-width:700px){
+  .cover-top{padding-top:34px}
+  .cover-bottom{padding-bottom:40px}
+  .masthead{font-size:110px}
+  main{padding:0 10px}
+}
+</style>
+</head>
+<body>
+
+<header class="cover" id="cover">
+  <img src="lea-cover.jpg" alt="아르떼 아리 표지 — 전속 모델 르아">
+  <div class="cover-top">
+    <h1 class="masthead">ARTE ARI</h1>
+  </div>
+  <div class="cover-bottom">
+    <div class="cover-issue"><span>ISSUE <b id="issue-no">01</b></span><span id="issue-date">2026.12.30</span></div>
+    <p class="cover-line" id="cover-line"></p>
+    <p class="cover-sub" id="cover-sub"></p>
+    <div class="scrollcue">↓ 오늘의 지면</div>
+  </div>
+</header>
+
+<main>
+  <section id="trend">
+    <div class="sec-head"><h2>오늘의 트렌드 리포트</h2><span class="date" id="trend-date"></span></div>
+    <div class="trend-grid">
+      <img src="lea-portrait.jpg" alt="르아">
+      <div>
+        <h3 style="font-family:var(--serif);font-size:19px;margin:0 0 12px;line-height:1.4" id="trend-theme"></h3>
+      </div>
+    </div>
+    <p class="lede" id="trend-desc"></p>
+    <ul class="swatches" id="trend-colors"></ul>
+    <ul class="items" id="trend-items"></ul>
+    <p class="tip" id="trend-tip"></p>
+  </section>
+
+  <section id="cuts">
+    <div class="sec-head"><h2>오늘의 화보</h2><span class="date" id="cuts-date"></span></div>
+    <div class="cut-list" id="cut-list"></div>
+  </section>
+
+  <section id="headlines">
+    <div class="sec-head"><h2>오늘의 헤드라인</h2><span class="date">편집부 요약</span></div>
+    <div class="headline-list" id="headline-list"></div>
+  </section>
+
+  <section id="ranking">
+    <div class="sec-head"><h2>패션 잡지 랭킹</h2><span class="date">TOP 10</span></div>
+    <ul class="ranking" id="ranking-list"></ul>
+  </section>
+</main>
+
+<footer>
+  <p class="brand">ARTE ARI</p>
+  <p>아르떼 아리 · 매일 아침 새 호로 바뀝니다<br>표지 모델 르아 — AI로 그린 잡지의 전속 모델</p>
+</footer>
+
+<script>
+(function(){
+  var d = window.ISSUE || {}, t = window.TREND || {};
+  var pad = function(n){ return (n<10?"0":"")+n; };
+  if (d.no) document.getElementById("issue-no").textContent = pad(d.no);
+  if (d.date) document.getElementById("issue-date").textContent = d.date;
+  document.getElementById("cover-line").textContent = t.theme || "";
+  document.getElementById("cover-sub").textContent = (t.desc||"").split(".")[0] + ".";
+  document.getElementById("trend-date").textContent = t.date || "";
+  document.getElementById("trend-theme").textContent = t.theme || "";
+  document.getElementById("trend-desc").textContent = t.desc || "";
+  document.getElementById("trend-tip").textContent = t.tip || "";
+  var cs = document.getElementById("trend-colors");
+  (t.colors||[]).forEach(function(c){
+    var li = document.createElement("li");
+    var i = document.createElement("i"); i.style.background = c.hex || c;
+    li.appendChild(i);
+    li.appendChild(document.createTextNode(c.name || c));
+    cs.appendChild(li);
+  });
+  var its = document.getElementById("trend-items");
+  (t.items||[]).forEach(function(it){
+    var li = document.createElement("li");
+    var b = document.createElement("b"); b.textContent = it.name;
+    var s = document.createElement("span"); s.textContent = it.note || "";
+    li.appendChild(b); li.appendChild(s);
+    its.appendChild(li);
+  });
+  var cl = document.getElementById("cut-list");
+  if (!(window.CUTS||[]).length) document.getElementById("cuts").style.display = "none";
+  if (window.CUTS_DATE) document.getElementById("cuts-date").textContent = window.CUTS_DATE;
+  (window.CUTS||[]).forEach(function(c){
+    var fig = document.createElement("figure"); fig.className = "cut";
+    var im = document.createElement("img"); im.src = c.src; im.alt = c.alt || "르아 화보"; im.loading = "lazy";
+    var cap = document.createElement("figcaption"); cap.textContent = c.caption || "";
+    fig.appendChild(im); fig.appendChild(cap); cl.appendChild(fig);
+  });
+  var hl = document.getElementById("headline-list");
+  (window.HEADLINES||[]).forEach(function(h){
+    var div = document.createElement("article"); div.className = "headline";
+    var lab = document.createElement("span"); lab.className="label"; lab.textContent = h.label || "편집부";
+    var h3 = document.createElement("h3"); h3.textContent = h.title;
+    var p = document.createElement("p"); p.textContent = h.body;
+    div.appendChild(lab); div.appendChild(h3);
+    var cuts = h.cuts || (h.cut ? [{src:h.cut, alt:h.cutAlt}] : []);
+    if (cuts.length) {
+      var box = document.createElement("div"); box.className = "hl-cuts" + (cuts.length > 1 ? " two" : "");
+      cuts.forEach(function(c){
+        var fig = document.createElement("figure");
+        var im = document.createElement("img"); im.src = c.src; im.alt = c.alt || "르아 화보"; im.loading = "lazy";
+        fig.appendChild(im);
+        if (c.label) { var fc = document.createElement("figcaption"); fc.textContent = c.label; fig.appendChild(fc); }
+        box.appendChild(fig);
+      });
+      div.appendChild(box);
+    }
+    div.appendChild(p);
+    if (h.links && h.links.length) {
+      var ul = document.createElement("ul"); ul.className = "hl-links";
+      var hd = document.createElement("li"); hd.className = "shop-head";
+      hd.textContent = "SHOP · 이 아이템 찾아보기"; ul.appendChild(hd);
+      h.links.forEach(function(l){
+        var li = document.createElement("li");
+        var a = document.createElement("a"); a.href = l.url;
+        var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = l.name;
+        var sm = document.createElement("small");
+        sm.textContent = (l.brand || "") + (l.shop ? " · " + l.shop : "");
+        nm.appendChild(sm);
+        var pr = document.createElement("span"); pr.className = "pr"; pr.textContent = l.price || "";
+        a.appendChild(nm); a.appendChild(pr);
+        li.appendChild(a); ul.appendChild(li);
+      });
+      div.appendChild(ul);
+    }
+    hl.appendChild(div);
+  });
+  var rl = document.getElementById("ranking-list");
+  (window.RANKING||[]).forEach(function(r){
+    var li = document.createElement("li");
+    var n = document.createElement("span"); n.className="num"; n.textContent = r.rank;
+    var box = document.createElement("div");
+    var nm = document.createElement("p"); nm.className="name"; nm.textContent = r.name;
+    var wh = document.createElement("p"); wh.className="where"; wh.textContent = r.where || "";
+    var nt = document.createElement("p"); nt.className="note"; nt.textContent = r.note || "";
+    box.appendChild(nm); box.appendChild(wh); box.appendChild(nt);
+    li.appendChild(n); li.appendChild(box);
+    rl.appendChild(li);
+  });
+})();
+</script>
+</body>
+</html>
