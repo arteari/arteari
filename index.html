@@ -92,6 +92,12 @@ section:last-of-type{border-bottom:0}
 .cut figcaption{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.6}
 
 /* 오늘의 데일리 룩 */
+.look{margin:0}
+.look img{display:block;width:100%;height:auto;border-radius:2px;border:1px solid var(--line)}
+.look figcaption{margin-top:12px;font-size:14.5px;line-height:1.66;color:var(--ink);opacity:.86}
+.look figcaption b{display:block;font-family:var(--serif);font-size:18px;margin-bottom:4px}
+
+/* 위클리 */
 .daily-list{list-style:none;margin:0;padding:0}
 .daily-list li{padding:15px 0;border-top:1px solid var(--line)}
 .daily-list li:first-child{border-top:0;padding-top:0}
@@ -187,8 +193,16 @@ footer p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
     <div class="cut-list" id="cut-list"></div>
   </section>
 
-  <section id="daily">
-    <div class="sec-head"><h2>이번 주 데일리 룩</h2><span class="date" id="daily-date"></span></div>
+  <section id="look">
+    <div class="sec-head"><h2>오늘의 데일리 룩</h2><span class="date" id="look-date"></span></div>
+    <figure class="look">
+      <img id="look-img" alt="오늘의 데일리 룩을 입은 르아" loading="lazy">
+      <figcaption><b id="look-title"></b><span id="look-body"></span></figcaption>
+    </figure>
+  </section>
+
+  <section id="weekly">
+    <div class="sec-head"><h2>위클리</h2><span class="date" id="daily-date"></span></div>
     <ul class="daily-list" id="daily-list"></ul>
   </section>
 
@@ -245,10 +259,18 @@ footer p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
     var cap = document.createElement("figcaption"); cap.textContent = c.caption || "";
     fig.appendChild(im); fig.appendChild(cap); cl.appendChild(fig);
   });
+  var lk = window.LOOK || {};
+  if (lk.date) document.getElementById("look-date").textContent = lk.date;
+  if (!lk.src) document.getElementById("look").style.display = "none";
+  else {
+    var lim = document.getElementById("look-img"); lim.src = lk.src; if (lk.alt) lim.alt = lk.alt;
+    document.getElementById("look-title").textContent = lk.title || "";
+    document.getElementById("look-body").textContent = lk.body || "";
+  }
   var dd = window.DAILY || {};
   var dl = document.getElementById("daily-list");
   if (dd.date) document.getElementById("daily-date").textContent = dd.date;
-  if (!(dd.items||[]).length) document.getElementById("daily").style.display = "none";
+  if (!(dd.items||[]).length) document.getElementById("weekly").style.display = "none";
   (dd.items||[]).forEach(function(it){
     var li = document.createElement("li");
     var lab = document.createElement("span"); lab.className = "label"; lab.textContent = it.label || "데일리 룩";
