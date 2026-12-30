@@ -51,11 +51,46 @@ window.HEADLINES = [
       { name: "벨벳 플로럴 스커트 (브라운)", brand: "쏘이르 SO IR", shop: "29CM", price: "82,000원 → 57,400원", url: "https://www.29cm.co.kr/products/4322160" },
       { name: "벨벳 플로럴 플레어 스커트 (차콜·플럼퍼플)", brand: "아쎄르 HACER", shop: "29CM", price: "97,000원 → 82,450원", url: "https://www.29cm.co.kr/products/4412295" }
     ] },
-  { id: "h2", label: "트렌드 워치", title: "패딩보다 퍼 트리밍 코트", body: "포근한 겨울이 이어지며 목이나 소매에 퍼를 두른 코트와 퍼 조끼가 많이 팔렸습니다. 올겨울 코트 매출은 지난해의 두 배로 늘었습니다.", cuts: [ { src: "cut-h2b.jpg", label: "패딩", alt: "긴 패딩을 입고 옆을 본 르아" }, { src: "cut-h2.jpg", label: "퍼 트리밍 코트", alt: "퍼 트리밍 코트를 입은 르아" } ] },
-  { id: "h3", label: "실루엣", title: "목을 감싸는 퍼넬넥", body: "스카프 없이도 목을 따뜻하게 감싸는 퍼넬넥 코트가 올겨울 외투의 주인공이 됐습니다. 가죽 소재는 지퍼를 끝까지 올리는 것만으로 룩이 완성됩니다.", cut: "cut-h3.jpg", cutAlt: "카멜 가죽 퍼넬넥 코트를 입은 르아" },
-  { id: "h4", label: "슈즈", title: "무릎까지 오는 승마 부츠", body: "굽이 낮고 장식이 거의 없는 승마 부츠가 미디 스커트와 헐렁한 정장 바지에 두루 어울립니다.", cut: "cut-h4.jpg", cutAlt: "승마 부츠를 신고 걷는 르아" },
-  { id: "h5", label: "바지", title: "플레어 레깅스, 올해 가장 많이 입은 바지", body: "허리와 허벅지는 꼭 맞고 무릎 아래로 완만하게 퍼지는 플레어 레깅스가 올해 가장 많이 입은 바지로 꼽혔습니다.", cut: "cut-h5.jpg", cutAlt: "블랙 플레어 레깅스를 입은 르아" },
-  { id: "h6", label: "컬러 리포트", title: "보랏빛 겨울", body: "부드러운 바이올렛부터 왕실을 떠올리게 하는 짙은 보라까지, 이번 겨울 런웨이에서 가장 눈부신 색은 보라였습니다.", cut: "cut-h6.jpg", cutAlt: "보랏빛 코트 드레스를 입은 르아" },
-  { id: "h7", label: "디테일", title: "팔꿈치까지 오는 롱 글러브", body: "짧은 소매 코트나 반소매 티에 팔꿈치까지 오는 글러브를 끼우면 겨울 룩이 완성됩니다.", cut: "cut-h7.jpg", cutAlt: "롱 글러브를 낀 르아의 클로즈업" },
-  { id: "h8", label: "패턴", title: "체크는 내년에도 이어진다", body: "하운드투스 코트부터 버건디 체크 타이츠까지, 체크 패턴은 2027년에도 눈여겨볼 흐름입니다.", cut: "cut-h8.jpg", cutAlt: "하운드투스 체크 코트를 입은 르아" }
+  { id: "h2", label: "트렌드 워치", title: "패딩보다 퍼 트리밍 코트", body: "포근한 겨울이 이어지며 목이나 소매에 퍼를 두른 코트와 퍼 조끼가 많이 팔렸습니다. 올겨울 코트 매출은 지난해의 두 배로 늘었습니다.", cuts: [ { src: "cut-h2b.jpg", label: "패딩", alt: "긴 패딩을 입고 옆을 본 르아" }, { src: "cut-h2.jpg", label: "퍼 트리밍 코트", alt: "퍼 트리밍 코트를 입은 르아" } ],
+    links: [
+      { name: "탈부착 퍼카라 맥시 울 코트 (블랙)", brand: "루시르주 Lucir zu", shop: "29CM", price: "528,000원 → 295,680원", url: "https://www.29cm.co.kr/products/4256292" },
+      { name: "퍼 카라 크롭 자켓 (차콜)", brand: "언더스탠딩 에디션 UNDERSTANDING EDITION", shop: "29CM", price: "303,000원 → 215,130원", url: "https://www.29cm.co.kr/products/4359472" },
+      { name: "울 핸드메이드 퍼 카라 벨티드 코트", brand: "페이지플린 PAIGEFLYNN", shop: "무신사", price: "328,000원 → 164,000원", url: "https://www.musinsa.com/products/7357719" }
+    ] },
+  { id: "h3", label: "실루엣", title: "목을 감싸는 퍼넬넥", body: "스카프 없이도 목을 따뜻하게 감싸는 퍼넬넥 코트가 올겨울 외투의 주인공이 됐습니다. 가죽 소재는 지퍼를 끝까지 올리는 것만으로 룩이 완성됩니다.", cut: "cut-h3.jpg", cutAlt: "카멜 가죽 퍼넬넥 코트를 입은 르아",
+    links: [
+      { name: "퍼넬 넥 레더 자켓 (브라운)", brand: "플랙 우먼 PLAC WOMEN", shop: "무신사", price: "299,000원 → 188,370원", url: "https://www.musinsa.com/products/7290757" },
+      { name: "레더 퍼넬넥 자켓 (블랙)", brand: "라메레이 LAMEREI", shop: "29CM", price: "287,000원 → 190,860원", url: "https://www.29cm.co.kr/products/4136579" },
+      { name: "패널드 하이넥 레더 자켓 (카멜 브라운·블랙)", brand: "베르소 VERSO", shop: "29CM", price: "429,000원", url: "https://www.29cm.co.kr/products/4230338" }
+    ] },
+  { id: "h4", label: "슈즈", title: "무릎까지 오는 승마 부츠", body: "굽이 낮고 장식이 거의 없는 승마 부츠가 미디 스커트와 헐렁한 정장 바지에 두루 어울립니다.", cut: "cut-h4.jpg", cutAlt: "승마 부츠를 신고 걷는 르아",
+    links: [
+      { name: "레더 라이딩 부츠 (블랙, 굽 3cm)", brand: "르셉템버 LE17SEPTEMBRE", shop: "29CM", price: "498,000원", url: "https://www.29cm.co.kr/products/4264855" },
+      { name: "카렐 라이딩 부츠 (블랙, 굽 2cm)", brand: "셰르뚜아 서울 CHERTOI SEOUL", shop: "29CM", price: "415,000원 → 332,000원", url: "https://www.29cm.co.kr/products/2321761" },
+      { name: "라이딩 톨 롱 부츠 (블랙·브라운)", brand: "트레텐 treten", shop: "29CM", price: "368,000원 → 321,200원", url: "https://www.29cm.co.kr/products/1794522" }
+    ] },
+  { id: "h5", label: "바지", title: "플레어 레깅스, 올해 가장 많이 입은 바지", body: "허리와 허벅지는 꼭 맞고 무릎 아래로 완만하게 퍼지는 플레어 레깅스가 올해 가장 많이 입은 바지로 꼽혔습니다.", cut: "cut-h5.jpg", cutAlt: "블랙 플레어 레깅스를 입은 르아",
+    links: [
+      { name: "원 하이웨이스트 플레어 레깅스 W (블랙)", brand: "나이키 NIKE", shop: "무신사", price: "85,000원 → 72,250원", url: "https://www.musinsa.com/products/6111754" },
+      { name: "플레어드 레깅스 (블랙)", brand: "아디다스 ADIDAS", shop: "무신사", price: "59,000원", url: "https://www.musinsa.com/products/2779336" },
+      { name: "누아 플레어 레깅스 팬츠 (블랙)", brand: "사비에 SAVIER", shop: "29CM", price: "72,000원 → 41,320원", url: "https://www.29cm.co.kr/products/3888627" }
+    ] },
+  { id: "h6", label: "컬러 리포트", title: "보랏빛 겨울", body: "부드러운 바이올렛부터 왕실을 떠올리게 하는 짙은 보라까지, 이번 겨울 런웨이에서 가장 눈부신 색은 보라였습니다.", cut: "cut-h6.jpg", cutAlt: "보랏빛 코트 드레스를 입은 르아",
+    links: [
+      { name: "모헤어 레이어드 니트 드레스 (퍼플)", brand: "룩캐스트 LOOKAST", shop: "29CM", price: "118,000원 → 47,090원", url: "https://www.29cm.co.kr/products/4236317" },
+      { name: "브러쉬드 울 딥유넥 니트 (퍼플)", brand: "에이네 AENE", shop: "29CM", price: "62,000원 → 43,400원", url: "https://www.29cm.co.kr/products/4211952" },
+      { name: "울 멜란 이중지 뉴 더플코트 (바이올렛)", brand: "리얼미 어나더미 Real Me Another Me", shop: "29CM", price: "439,000원 → 307,300원", url: "https://www.29cm.co.kr/products/1325344" }
+    ] },
+  { id: "h7", label: "디테일", title: "팔꿈치까지 오는 롱 글러브", body: "짧은 소매 코트나 반소매 티에 팔꿈치까지 오는 글러브를 끼우면 겨울 룩이 완성됩니다.", cut: "cut-h7.jpg", cutAlt: "롱 글러브를 낀 르아의 클로즈업",
+    links: [
+      { name: "시그니처 볼 엘보우 롱 양가죽 장갑 (블랙, 40cm)", brand: "마르타 MARTA", shop: "29CM", price: "89,000원 → 76,540원", url: "https://www.29cm.co.kr/products/4363313" },
+      { name: "램스킨 레더 롱 글러브 (네이비)", brand: "와이씨에이치 YCH", shop: "29CM", price: "260,000원", url: "https://www.29cm.co.kr/products/4344078" },
+      { name: "VILMA 울 롱 글러브 (4색)", brand: "르니나 LENINA", shop: "29CM", price: "53,000원 → 50,350원", url: "https://www.29cm.co.kr/products/2302994" }
+    ] },
+  { id: "h8", label: "패턴", title: "체크는 내년에도 이어진다", body: "하운드투스 코트부터 버건디 체크 타이츠까지, 체크 패턴은 2027년에도 눈여겨볼 흐름입니다.", cut: "cut-h8.jpg", cutAlt: "하운드투스 체크 코트를 입은 르아",
+    links: [
+      { name: "도버 클래식 체크 코트", brand: "노멜렛 NOMELET", shop: "29CM", price: "385,000원", url: "https://www.29cm.co.kr/products/4210402" },
+      { name: "하운드투스 체크 싱글 코트 (브라운)", brand: "어다울 ADAUL", shop: "무신사", price: "245,200원 → 196,160원", url: "https://www.musinsa.com/products/2220655" },
+      { name: "하운드투스 울 코트 (체크)", brand: "워브먼트 WOVEMENT", shop: "29CM", price: "529,000원", url: "https://www.29cm.co.kr/products/1201427" }
+    ] }
 ];
