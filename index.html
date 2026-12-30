@@ -97,6 +97,18 @@ section:last-of-type{border-bottom:0}
 .look figcaption{margin-top:12px;font-size:14.5px;line-height:1.66;color:var(--ink);opacity:.86}
 .look figcaption b{display:block;font-family:var(--serif);font-size:18px;margin-bottom:4px}
 
+/* 데일리 룴 설명·상품 */
+.buy-label{font-family:var(--sans);font-size:11px;letter-spacing:.18em;color:var(--muted);padding:12px 0 2px}
+.look-points{list-style:none;margin:22px 0 4px;padding:0;border-top:1px solid var(--line)}
+.look-points li{padding:14px 2px;border-bottom:1px solid var(--line)}
+.look-points b{display:block;font-family:var(--serif);font-size:17px;margin-bottom:5px}
+.look-points p{margin:0;font-size:14.5px;line-height:1.66;opacity:.88}
+.look-shop{margin:26px 0 0}
+.look-shop h3{font-family:var(--serif);font-size:18px;margin:0 0 4px}
+.weekly-divider{margin:52px 0 0;padding:16px 0 0;border-top:2px solid var(--ink);text-align:center}
+.weekly-divider span{font-family:var(--display);font-size:13px;letter-spacing:.34em;text-indent:.34em;color:var(--muted)}
+.weekly-divider h2{font-family:var(--serif);font-size:24px;margin:8px 0 0}
+
 /* 위클리 */
 .daily-list{list-style:none;margin:0;padding:0}
 .daily-list li{padding:15px 0;border-top:1px solid var(--line)}
@@ -166,7 +178,7 @@ footer p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
     <h1 class="masthead">ARTE ARI</h1>
   </div>
   <div class="cover-bottom">
-    <div class="cover-issue"><span>ISSUE <b id="issue-no">01</b></span><span id="issue-date">2026.12.30</span></div>
+    <div class="cover-issue"><span id="cover-label">데일리 룩</span><span id="issue-date">2026.12.30</span></div>
     <p class="cover-line" id="cover-line"></p>
     <p class="cover-sub" id="cover-sub"></p>
     <div class="scrollcue">↓ 오늘의 지면</div>
@@ -174,6 +186,18 @@ footer p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
 </header>
 
 <main>
+  <section id="look">
+    <div class="sec-head"><h2>데일리 룩</h2><span class="date" id="look-date"></span></div>
+    <p class="lede" id="look-body"></p>
+    <ul class="look-points" id="look-points"></ul>
+      <div class="look-shop">
+      <h3>오늘의 룩, 이렇게 골랐어요</h3>
+      <ul class="hl-links" id="look-links"></ul>
+    </div>
+  </section>
+
+  <div class="weekly-divider"><span>WEEKLY</span><h2>이번 주 아르떼 아리</h2></div>
+
   <section id="trend">
     <div class="sec-head"><h2>오늘의 트렌드 리포트</h2><span class="date" id="trend-date"></span></div>
     <div class="trend-grid">
@@ -191,14 +215,6 @@ footer p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
   <section id="cuts">
     <div class="sec-head"><h2>오늘의 화보</h2><span class="date" id="cuts-date"></span></div>
     <div class="cut-list" id="cut-list"></div>
-  </section>
-
-  <section id="look">
-    <div class="sec-head"><h2>오늘의 데일리 룩</h2><span class="date" id="look-date"></span></div>
-    <figure class="look">
-      <img id="look-img" alt="오늘의 데일리 룩을 입은 르아" loading="lazy">
-      <figcaption><b id="look-title"></b><span id="look-body"></span></figcaption>
-    </figure>
   </section>
 
   <section id="weekly">
@@ -269,12 +285,34 @@ footer p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
   });
   var lk = window.LOOK || {};
   if (lk.date) document.getElementById("look-date").textContent = lk.date;
-  if (!lk.src) document.getElementById("look").style.display = "none";
-  else {
-    var lim = document.getElementById("look-img"); lim.src = lk.src; if (lk.alt) lim.alt = lk.alt;
-    document.getElementById("look-title").textContent = lk.title || "";
-    document.getElementById("look-body").textContent = lk.body || "";
-  }
+  if (lk.label) document.getElementById("cover-label").textContent = lk.label;
+  if (lk.title) document.getElementById("cover-line").textContent = lk.title;
+  if (lk.body) document.getElementById("cover-sub").textContent = lk.body;
+  document.getElementById("look-body").textContent = lk.body || "";
+  var lkp = document.getElementById("look-points");
+  (lk.points||[]).forEach(function(p){
+    var li = document.createElement("li");
+    var b = document.createElement("b"); b.textContent = p.name || "";
+    var pp = document.createElement("p"); pp.textContent = p.note || "";
+    li.appendChild(b); li.appendChild(pp); lkp.appendChild(li);
+  });
+  var lkl = document.getElementById("look-links");
+  if (lk.items && lk.items.length) {
+    var hd = document.createElement("li"); hd.className = "shop-head";
+    hd.textContent = "SHOP · 이 아이템 찾아보기"; lkl.appendChild(hd);
+    lk.items.forEach(function(l){
+      var li = document.createElement("li");
+      var a = document.createElement("a"); a.href = l.url;
+      var nm = document.createElement("span"); nm.className = "nm";
+      nm.textContent = l.name + " · " + (l.note || "");
+      var sm = document.createElement("small");
+      sm.textContent = (l.brand || "") + (l.shop ? " · " + l.shop : "");
+      nm.appendChild(sm);
+      var pr = document.createElement("span"); pr.className = "pr"; pr.textContent = l.price || "";
+      a.appendChild(nm); a.appendChild(pr);
+      li.appendChild(a); lkl.appendChild(li);
+    });
+  } else { document.querySelector(".look-shop, .look-shop").style.display = "none"; }
   var dd = window.DAILY || {};
   var dl = document.getElementById("daily-list");
   if (dd.date) document.getElementById("daily-date").textContent = dd.date;
