@@ -161,7 +161,7 @@ footer p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
 <body>
 
 <header class="cover" id="cover">
-  <img src="lea-cover.jpg" alt="아르떼 아리 표지 — 전속 모델 르아">
+  <img id="cover-img" src="lea-cover.jpg" alt="아르떼 아리 표지 — 전속 모델 르아">
   <div class="cover-top">
     <h1 class="masthead">ARTE ARI</h1>
   </div>
@@ -228,8 +228,16 @@ footer p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
   var pad = function(n){ return (n<10?"0":"")+n; };
   if (d.no) document.getElementById("issue-no").textContent = pad(d.no);
   if (d.date) document.getElementById("issue-date").textContent = d.date;
-  document.getElementById("cover-line").textContent = t.theme || "";
-  document.getElementById("cover-sub").textContent = (t.desc||"").split(".")[0] + ".";
+  var cv = window.LOOK || {};
+  if (cv.src) {
+    var cimg = document.getElementById("cover-img");
+    cimg.src = cv.src; cimg.alt = "아르떼 아리 표지 — " + (cv.alt || "르아");
+    document.getElementById("cover-line").textContent = cv.title || "";
+    document.getElementById("cover-sub").textContent = cv.body || "";
+  } else {
+    document.getElementById("cover-line").textContent = t.theme || "";
+    document.getElementById("cover-sub").textContent = (t.desc||"").split(".")[0] + ".";
+  }
   document.getElementById("trend-date").textContent = t.date || "";
   document.getElementById("trend-theme").textContent = t.theme || "";
   document.getElementById("trend-desc").textContent = t.desc || "";
