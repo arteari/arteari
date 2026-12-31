@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>데일리 룩 다시 보기 — 아르떼 아리</title>
+<meta name="description" content="아르떼 아리 데일리 룩을 날짜별로 모아 둔 페이지. 옷 링크도 함께.">
+<script src="looks.js"></script>
+<style>
+:root{
+  --paper:#f7f2e8; --ink:#17120e; --muted:#6c6157; --line:rgba(23,18,14,.16);
+  --accent:#7b2433; --camel:#b98d5e;
+  --display:"Bodoni Moda","Hahmlet",Georgia,serif;
+  --serif:"Hahmlet",Georgia,serif;
+  --sans:"Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --paper:#12100e; --ink:#f0e9dd; --muted:#a2988b; --line:rgba(240,233,221,.18);
+    --accent:#d07a8a; --camel:#c9a074; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;line-height:1.6}
+a{color:inherit}
+header.top{padding:calc(env(safe-area-inset-top) + 30px) 22px 22px;text-align:center;
+  border-bottom:1px solid var(--line)}
+header.top .mast{font-family:var(--serif);font-weight:600;font-size:clamp(30px,8vw,44px);
+  letter-spacing:.08em;margin:0;text-transform:uppercase}
+header.top .kick{font-size:11.5px;letter-spacing:.3em;text-indent:.3em;color:var(--muted);margin:10px 0 0}
+header.top .home{display:inline-block;margin-top:16px;font-size:12.5px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+main{max-width:640px;margin:0 auto;padding:0 22px 40px}
+article.look{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+article.look:last-of-type{border-bottom:0}
+.look .date{font-size:12px;letter-spacing:.16em;color:var(--muted)}
+.look h2{font-family:var(--serif);font-weight:700;font-size:24px;line-height:1.32;margin:6px 0 16px;letter-spacing:-.01em}
+.look figure{margin:0}
+.look figure img{display:block;width:100%;height:auto;display:block;border-radius:2px;border:1px solid var(--line)}
+.look .body{font-family:var(--serif);font-size:17px;line-height:1.72;margin:18px 0 6px}
+.points{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
+.points li{padding:13px 2px;border-bottom:1px solid var(--line)}
+.points b{display:block;font-family:var(--serif);font-size:16.5px;margin-bottom:4px}
+.points p{margin:0;font-size:14.5px;line-height:1.66;opacity:.88}
+.shop{margin:22px 0 0}
+.shop h3{font-family:var(--serif);font-size:17px;margin:0 0 6px}
+.shop ul{list-style:none;margin:0;padding:0}
+.shop li{border-bottom:1px solid var(--line)}
+.shop a{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  text-decoration:none;padding:12px 2px;border-bottom:1px solid var(--line)}
+.shop .nm{font-size:14.5px;line-height:1.45}
+.shop .nm small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.shop .pr{font-size:13px;white-space:nowrap;color:var(--accent);font-weight:600}
+.empty{color:var(--muted);padding:40px 0;text-align:center}
+footer{padding:0 22px calc(env(safe-area-inset-bottom) + 30px);text-align:center}
+footer .brand{font-family:var(--display);font-size:20px;letter-spacing:.22em;text-indent:.22em;margin:0 0 8px}
+footer p{font-size:12px;color:var(--muted);margin:0}
+</style>
+</head>
+<body>
+<header class="top">
+  <p class="kick">DAILY LOOK ARCHIVE</p>
+  <h1 class="mast">ARTE ARI</h1>
+  <p class="kick" style="letter-spacing:.2em">데일리 룩 다시 보기</p>
+  <br><a class="home" href="./">오늘의 아르떼 아리 →</a>
+</header>
+<main id="list"></main>
+<footer>
+  <p class="brand">ARTE ARI</p>
+  <p>아르떼 아리 · 데일리 룩은 매일 아침 새로 올라옵니다</p>
+</footer>
+<script>
+(function(){
+  var list = document.getElementById("list");
+  var looks = window.LOOKS || [];
+  if (!looks.length) { list.innerHTML = '<p class="empty">아직 올라온 룩이 없어요.</p>'; return; }
+  looks.forEach(function(L){
+    var art = document.createElement("article");
+    art.className = "look"; art.id = L.slug || "";
+    var dt = document.createElement("span"); dt.className = "date"; dt.textContent = L.date || "";
+    var h2 = document.createElement("h2"); h2.textContent = L.title || "";
+    art.appendChild(dt); art.appendChild(h2);
+    if (L.slug) {
+      var fig = document.createElement("figure");
+      var im = document.createElement("img");
+      im.src = "looks/look-" + L.slug + ".jpg"; im.alt = L.alt || "르아의 데일리 룩";
+      im.loading = "lazy"; fig.appendChild(im); art.appendChild(fig);
+    }
+    if (L.body) { var p = document.createElement("p"); p.className = "body"; p.textContent = L.body; art.appendChild(p); }
+    if ((L.points||[]).length) {
+      var ul = document.createElement("ul"); ul.className = "points";
+      L.points.forEach(function(pt){
+        var li = document.createElement("li");
+        var b = document.createElement("b"); b.textContent = pt.name || "";
+        var p2 = document.createElement("p"); p2.textContent = pt.note || "";
+        li.appendChild(b); li.appendChild(p2); ul.appendChild(li);
+      });
+      art.appendChild(ul);
+    }
+    if ((L.items||[]).length) {
+      var shop = document.createElement("div"); shop.className = "shop";
+      var h3 = document.createElement("h3"); h3.textContent = "이 룩의 아이템"; shop.appendChild(h3);
+      var ul2 = document.createElement("ul");
+      L.items.forEach(function(l){
+        var li = document.createElement("li");
+        var a = document.createElement("a"); a.href = l.url; a.target = "_blank"; a.rel = "noopener";
+        var nm = document.createElement("span"); nm.className = "nm";
+        nm.textContent = l.name + (l.note ? " · " + l.note : "");
+        var sm = document.createElement("small");
+        sm.textContent = (l.brand || "") + (l.shop ? " · " + l.shop : "");
+        nm.appendChild(sm);
+        var pr = document.createElement("span"); pr.className = "pr"; pr.textContent = l.price || "";
+        a.appendChild(nm); a.appendChild(pr); li.appendChild(a); ul2.appendChild(li);
+      });
+      shop.appendChild(ul2); art.appendChild(shop);
+    }
+    list.appendChild(art);
+  });
+})();
+</script>
+</body>
+</html>
