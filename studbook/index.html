@@ -1120,7 +1120,9 @@
   .pdgrass{position:absolute; left:0; right:0; top:48%; bottom:0; background-image:var(--pdgrass, none); background-size:auto 130%; background-position:center 30%; background-repeat:repeat-x; filter:brightness(.96) saturate(1.08)}
   .pdgrass::after{content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(26,40,18,.45) 0%, rgba(26,40,18,.05) 22%, rgba(20,30,14,.12) 70%, rgba(14,22,10,.42) 100%)}
   .pdfence{position:absolute; left:0; right:0; top:44%; height:13%; pointer-events:none; background:linear-gradient(180deg, transparent 0 14%, rgba(240,228,198,.92) 14% 22%, transparent 22% 46%, rgba(240,228,198,.88) 46% 54%, transparent 54%), repeating-linear-gradient(90deg, rgba(232,218,186,.95) 0 4px, rgba(120,100,64,.35) 4px 5px, transparent 5px 9%)}
-  .pdherd{position:absolute; inset:0}
+  .pdherd{position:absolute; inset:0; z-index:2}
+  /* 웹 전용 — 씨암말 방목장 배경 영상 */
+  .pdvideo{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; pointer-events:none}
   .pdh{position:absolute; transform:translate(-50%,-100%); background:none; border:0; padding:0; cursor:pointer; display:block; filter:drop-shadow(0 4px 4px rgba(20,16,8,.35)); -webkit-tap-highlight-color:transparent}
   .pdhimg{display:block; width:100%; aspect-ratio:1 / 1; background-size:contain; background-repeat:no-repeat; background-position:50% 100%; transform-origin:50% 100%; animation:pdsay var(--pdur, 4s) ease-in-out var(--pddl, 0s) infinite alternate; pointer-events:none}
   .pdh.far .pdhimg{filter:brightness(.9) saturate(.92)}
@@ -1276,6 +1278,7 @@
   .jkwrap .jkcard .jkck{color:#7a5c12}
   .tart{width:100%; aspect-ratio:16/10; border-radius:11px; background-size:cover; background-position:center; background-color:#6f5a3f; border:1px solid rgba(90,58,42,.45); margin-bottom:9px; display:grid; place-items:center}
   .tart.ph{font-size:40px; color:#f1e6cc}
+  .tart.tartvid{object-fit:cover; display:block; background:#3d4a27; border:1px solid rgba(90,58,42,.45)}
   .traindlg{text-align:left}
   .traindlg .tdname{font-size:15px; font-weight:800; color:var(--ink)}
   .traindlg .tdrow{font-size:13px; font-weight:700; color:#3d4a40; line-height:1.5; margin-top:3px}
@@ -1373,6 +1376,7 @@
   .tmopt{display:flex; align-items:center; gap:9px; width:100%; min-height:62px; text-align:left; cursor:pointer; font-family:var(--f-body); color:var(--ink); background:#fffdf6; border:1px solid rgba(70,60,40,.22); border-radius:12px; padding:6px 9px; -webkit-tap-highlight-color:transparent}
   .tmopt:active{transform:translateY(1px)}
   .tmopt .tmthumb{flex:none; width:74px; height:46px; border-radius:8px; background-size:cover; background-position:center; background-color:#6f5a3f; display:grid; place-items:center; font-size:22px; color:#f1e6cc}
+  .tmopt .tmthumb.tmvid{object-fit:cover; display:block; pointer-events:none; background:#3d4a27}
   .tmopt .tmmain{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
   .tmopt .tmmain b{font-size:14px; font-weight:900}
   .tmopt .tmline{font-size:11.5px; font-weight:700; color:#4d5a4e; line-height:1.3}
@@ -7381,6 +7385,9 @@
   }
 
   /* 판 13 — 훈련 장면 그림(window.__TRAIN_ART 4종) · 훈련 카드 클릭 대화상자 */
+  /* 웹 전용 — 훈련 장면 자리에 넣는 5초 영상 (mp4 는 미니앱 번들에 못 올라가서 웹 버전에서만 쓴다) */
+  var TRAIN_VIDEO = { tame: 'gentling-driving.mp4', turnout: 'paddock-mare-foal.mp4' };
+  var PADDOCK_VIDEO = 'paddock-herd.mp4';
   function trainArtUri(k){
     var A = (typeof window !== 'undefined' && window.__TRAIN_ART) ? window.__TRAIN_ART : null;
     return (A && A[k]) ? A[k] : '';
@@ -7394,7 +7401,9 @@
     var uri = trainArtUri(key);
     var alt = t('train.artAlt.' + key);
     var m = '<div class="traindlg">';
-    if (uri) m += '<div class="tart" role="img" aria-label="' + esc(alt) + '" style="background-image:url(\'' + uri + '\')"></div>';
+    var tvid = TRAIN_VIDEO[key] || '';
+    if (tvid) m += '<video class="tart tartvid" autoplay muted loop playsinline preload="auto" aria-label="' + esc(alt) + '" src="' + tvid + '"></video>';
+    else if (uri) m += '<div class="tart" role="img" aria-label="' + esc(alt) + '" style="background-image:url(\'' + uri + '\')"></div>';
     else m += '<div class="tart ph" role="img" aria-label="' + esc(alt) + '">' + T.icon + '</div>';
     m += '<div class="tdname">' + esc(t('train.dlgTitle.' + key)) + '</div>';
     m += '<div class="tdrow">' + t('train.dlgCost', { c: fmt(trainCost(key)) }) + '</div>';
@@ -9201,7 +9210,8 @@
       var T = TRAININGS[k];
       var uri = trainArtUri(k);
       m += '<button type="button" class="tmopt' + (T.young ? ' yopt' : '') + '" data-act="trainPickType" data-t="' + k + '" data-trainopt="' + k + '"' + (T.young ? ' data-young="1"' : '') + '>' +
-        (uri ? '<span class="tmthumb" role="img" aria-label="' + esc(t('train.artAlt.' + k)) + '" style="background-image:url(\'' + uri + '\')"></span>'
+        (TRAIN_VIDEO[k] ? '<video class="tmthumb tmvid" autoplay muted loop playsinline preload="metadata" aria-label="' + esc(t('train.artAlt.' + k)) + '" src="' + TRAIN_VIDEO[k] + '"></video>'
+             : uri ? '<span class="tmthumb" role="img" aria-label="' + esc(t('train.artAlt.' + k)) + '" style="background-image:url(\'' + uri + '\')"></span>'
              : '<span class="tmthumb ph">' + T.icon + '</span>') +
         '<span class="tmmain"><b>' + esc(trainName(k)) + '</b><span class="tmline">' + esc(t('train.cost', { name: trainName(k), cost: fmt(trainCost(k)) })) + '</span><span class="tmline">' + esc(trainSub(k)) + '</span></span>' +
         '<span class="tmgo">›</span></button>';
@@ -10500,6 +10510,7 @@
     var h = '<div class="paddockbox" id="paddock" data-broodn="' + n + '" style="--pdsky:url(\'' + sky + '\');--pdgrass:url(\'' + grass + '\')">';
     h += '<div class="pdsky" aria-hidden="true"></div><div class="pdhill" aria-hidden="true"></div>';
     h += '<div class="pdgrass" aria-hidden="true"></div><div class="pdfence" aria-hidden="true"></div>';
+    h += '<video class="pdvideo" autoplay muted loop playsinline preload="auto" aria-hidden="true" src="' + PADDOCK_VIDEO + '"></video>';
     h += '<div class="pdherd">';
     for (i = 0; i < n; i++) {
       var m = list[i];
