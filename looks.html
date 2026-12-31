@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>데일리 룩 다시 보기 — 아르떼 아리</title>
 <meta name="description" content="아르떼 아리 데일리 룩을 날짜별로 모아 둔 페이지. 옷 링크도 함께.">
-<script src="looks.js?v=20261231d"></script>
+<script src="looks.js?v=20261231e"></script>
 <style>
 :root{
   --paper:#f7f2e8; --ink:#17120e; --muted:#6c6157; --line:rgba(23,18,14,.16);
@@ -89,7 +89,7 @@ footer p{font-size:12px;color:var(--muted);margin:0}
     var ol = document.createElement("ol");
     looks.forEach(function(L){
       var li = document.createElement("li");
-      var a = document.createElement("a"); a.href = "#" + (L.slug || "");
+      var a = document.createElement("a"); a.href = L.link ? L.link : ("#" + (L.slug || ""));
       var d = document.createElement("span"); d.className = "d"; d.textContent = L.date || "";
       var tt = document.createElement("span"); tt.className = "t"; tt.textContent = L.title || "";
       a.appendChild(d); a.appendChild(tt); li.appendChild(a); ol.appendChild(li);
@@ -106,7 +106,10 @@ footer p{font-size:12px;color:var(--muted);margin:0}
       var fig = document.createElement("figure");
       var im = document.createElement("img");
       im.src = "looks/look-" + L.slug + ".jpg"; im.alt = L.alt || "르아의 데일리 룩";
-      im.loading = "lazy"; fig.appendChild(im); art.appendChild(fig);
+      im.loading = "lazy";
+      if (L.link) { var fa = document.createElement("a"); fa.href = L.link; fa.appendChild(im); fig.appendChild(fa); }
+      else { fig.appendChild(im); }
+      art.appendChild(fig);
     }
     if (L.link) {
       var a = document.createElement("a"); a.href = L.link; a.className = "full";
