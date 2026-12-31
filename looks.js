@@ -21,7 +21,7 @@ window.LOOKS = [
       { name: "카멜 코트", brand: "몽돌", shop: "무신사", price: "303,300원", url: "https://www.musinsa.com/products/2816576", note: "핸드메이드 울 세미오버핏 싱글 롱코트 카멜베이지" },
       { name: "브라운 부츠", brand: "사뿐", shop: "29CM", price: "45,150원", url: "https://www.29cm.co.kr/products/2206009", note: "메이티 스퀘어 앵클부츠 (4cm) 브라운 스웨이드" }
     ]
-  }
+  },
   {
     date: "2026.12.30",
     slug: "2026-12-30",
