@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>데일리 룩 다시 보기 — 아르떼 아리</title>
 <meta name="description" content="아르떼 아리 데일리 룩을 날짜별로 모아 둔 페이지. 옷 링크도 함께.">
-<script src="looks.js?v=20261231c"></script>
+<script src="looks.js?v=20261231d"></script>
 <style>
 :root{
   --paper:#f7f2e8; --ink:#17120e; --muted:#6c6157; --line:rgba(23,18,14,.16);
@@ -51,6 +51,13 @@ article.look:last-of-type{border-bottom:0}
 .shop .nm small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 .shop .pr{font-size:13px;white-space:nowrap;color:var(--accent);font-weight:600}
 .empty{color:var(--muted);padding:40px 0;text-align:center}
+.toc{margin:0 0 6px;padding:22px 0 6px;border-bottom:1px solid var(--line)}
+.toc h2{font-family:var(--serif);font-size:15px;letter-spacing:.08em;margin:0 0 10px;color:var(--muted);font-weight:600}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc a{display:flex;gap:12px;align-items:baseline;text-decoration:none;padding:10px 2px;font-size:15px}
+.toc .d{font-size:12px;color:var(--muted);white-space:nowrap;min-width:7.2em;letter-spacing:.04em}
+.toc .t{font-family:var(--serif)}
 .look .full{display:inline-block;margin:2px 0 4px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
 footer{padding:0 22px calc(env(safe-area-inset-bottom) + 30px);text-align:center}
 footer .brand{font-family:var(--display);font-size:20px;letter-spacing:.22em;text-indent:.22em;margin:0 0 8px}
@@ -64,6 +71,7 @@ footer p{font-size:12px;color:var(--muted);margin:0}
   <p class="kick" style="letter-spacing:.2em">데일리 룩 다시 보기</p>
   <br><a class="home" href="./">오늘의 아르떼 아리 →</a>
 </header>
+<nav id="toc" aria-label="목차"></nav>
 <main id="list"></main>
 <footer>
   <p class="brand">ARTE ARI</p>
@@ -74,6 +82,20 @@ footer p{font-size:12px;color:var(--muted);margin:0}
   var list = document.getElementById("list");
   var looks = window.LOOKS || [];
   if (!looks.length) { list.innerHTML = '<p class="empty">아직 올라온 룩이 없어요.</p>'; return; }
+  var toc = document.getElementById("toc");
+  if (toc && looks.length > 1) {
+    toc.innerHTML = "";
+    var th = document.createElement("h2"); th.textContent = "목차"; toc.appendChild(th);
+    var ol = document.createElement("ol");
+    looks.forEach(function(L){
+      var li = document.createElement("li");
+      var a = document.createElement("a"); a.href = "#" + (L.slug || "");
+      var d = document.createElement("span"); d.className = "d"; d.textContent = L.date || "";
+      var tt = document.createElement("span"); tt.className = "t"; tt.textContent = L.title || "";
+      a.appendChild(d); a.appendChild(tt); li.appendChild(a); ol.appendChild(li);
+    });
+    toc.appendChild(ol);
+  }
   looks.forEach(function(L){
     var art = document.createElement("article");
     art.className = "look"; art.id = L.slug || "";
