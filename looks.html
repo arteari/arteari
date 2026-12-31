@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>데일리 룩 다시 보기 — 아르떼 아리</title>
 <meta name="description" content="아르떼 아리 데일리 룩을 날짜별로 모아 둔 페이지. 옷 링크도 함께.">
-<script src="looks.js?v=20261231b"></script>
+<script src="looks.js?v=20261231c"></script>
 <style>
 :root{
   --paper:#f7f2e8; --ink:#17120e; --muted:#6c6157; --line:rgba(23,18,14,.16);
@@ -51,6 +51,7 @@ article.look:last-of-type{border-bottom:0}
 .shop .nm small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 .shop .pr{font-size:13px;white-space:nowrap;color:var(--accent);font-weight:600}
 .empty{color:var(--muted);padding:40px 0;text-align:center}
+.look .full{display:inline-block;margin:2px 0 4px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
 footer{padding:0 22px calc(env(safe-area-inset-bottom) + 30px);text-align:center}
 footer .brand{font-family:var(--display);font-size:20px;letter-spacing:.22em;text-indent:.22em;margin:0 0 8px}
 footer p{font-size:12px;color:var(--muted);margin:0}
@@ -84,6 +85,11 @@ footer p{font-size:12px;color:var(--muted);margin:0}
       var im = document.createElement("img");
       im.src = "looks/look-" + L.slug + ".jpg"; im.alt = L.alt || "르아의 데일리 룩";
       im.loading = "lazy"; fig.appendChild(im); art.appendChild(fig);
+    }
+    if (L.link) {
+      var a = document.createElement("a"); a.href = L.link; a.className = "full";
+      a.textContent = (L.linkLabel || "전체 보기") + " →";
+      art.appendChild(a);
     }
     if (L.body) { var p = document.createElement("p"); p.className = "body"; p.textContent = L.body; art.appendChild(p); }
     if ((L.points||[]).length) {
